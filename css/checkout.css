@@ -1,0 +1,34 @@
+/* checkout.css - checkout page only */
+.co-title{font-size:24px; font-weight:800; letter-spacing:-.02em; margin-block:16px 0}
+.steps{display:flex; align-items:center; gap:10px; margin-block:14px 18px; flex-wrap:wrap}
+.step{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); font-weight:600}
+.step i{width:24px; height:24px; border-radius:50%; display:grid; place-items:center; background:#e9ecf1; color:var(--muted); font-size:12px; font-weight:800; font-style:normal}
+.step.is-done{color:var(--ink)}
+.step.is-done i{background:var(--green); color:#fff}
+.step.is-on{color:var(--ink)}
+.step.is-on i{background:var(--ink); color:#fff}
+.steps .ln{flex:0 0 26px; height:2px; background:#e0e4ea; border-radius:2px}
+.co-layout{display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:20px; align-items:start}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px}
+.panel + .panel{margin-block-start:16px}
+.panel h2{font-size:15px; font-weight:800; margin-block-end:14px; display:flex; align-items:center; gap:8px}
+.pay-opt{display:flex; align-items:flex-start; gap:11px; border:1px solid var(--line); border-radius:11px; padding:12px 13px; margin-block-end:9px; cursor:pointer; transition:border-color .15s, background .15s}
+.pay-opt:hover{background:#fafbfc}
+.pay-opt.is-on{border-color:var(--ink); background:#fffdf2}
+.pay-opt input{accent-color:var(--ink); width:16px; height:16px; margin:2px 0 0}
+.pay-opt b{font-size:13.5px; display:block}
+.pay-opt span{font-size:12px; color:var(--muted)}
+.pay-extra{display:none; padding:4px 0 12px}
+.pay-extra.is-on{display:block}
+.co-sum{position:sticky; top:calc(var(--hdr-h) + 12px)}
+.co-sum .sumrow{font-size:13px; gap:8px}
+.co-sum .co-item .n{font-size:12px}
+.co-item{display:flex; gap:10px; align-items:center; padding-block:8px; border-block-end:1px dashed var(--line)}
+.co-item:last-of-type{border-block-end:0}
+.co-item img{width:44px; height:44px; border-radius:8px; object-fit:cover; background:#f7f8fa; border:1px solid var(--line)}
+.co-item .n{font-size:12.5px; line-height:1.35; flex:1 1 auto; min-width:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.co-item .p{font-size:12.5px; font-weight:700; white-space:nowrap}
+@media (max-width:900px){
+  .co-layout{grid-template-columns:1fr}
+  .co-sum{position:static; order:-1}
+}

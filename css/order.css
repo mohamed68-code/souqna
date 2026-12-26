@@ -1,0 +1,13 @@
+/* order.css - order confirmation page only */
+.done-hero{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:30px 22px; text-align:center; margin-block:16px 18px}
+.done-ico{width:64px; height:64px; border-radius:50%; background:#e7f6ee; color:var(--green); display:grid; place-items:center; margin:0 auto 12px}
+.done-hero h1{font-size:23px; font-weight:800; margin-block-end:6px}
+.done-hero p{color:var(--muted); font-size:13.5px; max-width:52ch; margin:0 auto}
+.order-no{display:inline-flex; align-items:center; gap:8px; background:#f5f6f8; border:1px dashed #ccd2dc; border-radius:10px; padding:8px 14px; font-weight:800; font-size:15px; margin-block:14px 0; letter-spacing:.04em}
+.order-grid{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:20px; align-items:start}
+.info-block{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px; margin-block-end:14px}
+.info-block h2{font-size:14px; font-weight:800; margin-block-end:10px}
+.info-block .kv{display:flex; justify-content:space-between; gap:12px; font-size:13px; padding-block:5px}
+.info-block .kv span{color:var(--muted)}
+.eta{display:flex; align-items:center; gap:10px; background:#fffbe6; border:1px solid #f4e3a1; border-radius:10px; padding:11px 13px; font-size:13px; font-weight:600}
+@media (max-width:900px){ .order-grid{grid-template-columns:1fr} }

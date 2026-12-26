@@ -1,0 +1,56 @@
+/* home.css - homepage only */
+.hero{position:relative; margin-block-start:16px; border-radius:18px; overflow:hidden; background:var(--ink); min-height:320px; box-shadow:var(--sh-2)}
+.hero-slide{position:absolute; inset:0; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:10px; opacity:0; visibility:hidden; transition:opacity .5s ease}
+.hero-slide.is-on{opacity:1; visibility:visible; position:relative}
+.hero-txt{padding:38px 40px; color:#fff; position:relative; z-index:2}
+.hero-kicker{display:inline-flex; align-items:center; gap:7px; background:var(--y); color:var(--ink); font-size:12px; font-weight:800; padding:5px 11px; border-radius:999px; margin-block-end:14px}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.7rem); line-height:1.15; font-weight:800; letter-spacing:-.02em; margin-block-end:10px; text-wrap:balance}
+.hero p{color:#c3cad6; font-size:14.5px; max-width:40ch; margin-block-end:20px}
+.hero-art{position:relative; height:100%; min-height:320px; display:grid; place-items:center; padding:20px}
+.hero-art img{width:min(100%,300px); filter:drop-shadow(0 24px 34px rgba(0,0,0,.4))}
+.hero-slide.s1{background:linear-gradient(115deg,#161a21 0%,#232a35 60%,#2d3542 100%)}
+.hero-slide.s2{background:linear-gradient(115deg,#0d2f24 0%,#14513c 60%,#17634a 100%)}
+.hero-slide.s3{background:linear-gradient(115deg,#2a1c3d 0%,#3d2a58 60%,#4a3369 100%)}
+.hero-dots{position:absolute; inset-block-end:14px; inset-inline-start:40px; display:flex; gap:7px; z-index:3}
+.hero-dots button{width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.38); transition:background .2s, width .2s}
+.hero-dots button.is-on{background:var(--y); width:22px; border-radius:6px}
+
+.cat-tiles{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px}
+.cat-tile{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px 8px; display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; transition:box-shadow .16s, transform .16s, border-color .16s}
+.cat-tile:hover{box-shadow:var(--sh-2); transform:translateY(-2px); border-color:#d7dbe3}
+.cat-ico{width:52px; height:52px; border-radius:14px; display:grid; place-items:center; background:#f5f7fa; color:var(--ink)}
+.cat-tile span{font-size:12.5px; font-weight:600; line-height:1.3}
+
+.deals-strip{display:flex; align-items:center; gap:12px; background:linear-gradient(100deg,#fff6d6,#fffdf5); border:1px solid #f4e3a1; border-radius:var(--r); padding:12px 16px; margin-block-end:14px; flex-wrap:wrap}
+.deals-strip b{font-size:14px}
+.countdown{display:flex; gap:6px; align-items:center; font-weight:800}
+.countdown i{font-style:normal; background:var(--ink); color:#fff; border-radius:6px; padding:3px 8px; font-size:13px; min-width:34px; text-align:center}
+
+.promo-pair{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.promo-card{display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px 20px; min-width:0}
+.promo-card .pc-ico{width:52px; height:52px; border-radius:14px; display:grid; place-items:center; flex:0 0 auto; background:#fff8d6; color:#7a5b00}
+.promo-card.alt .pc-ico{background:#e8f2ff; color:#1a5fd0}
+.promo-card h3{font-size:15px; font-weight:800; margin-block-end:2px}
+.promo-card p{font-size:13px; color:var(--muted)}
+
+.trust{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-block:26px}
+.trust-item{display:flex; align-items:center; gap:11px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px}
+.trust-item .ti-ico{width:38px; height:38px; border-radius:10px; background:#f2f4f7; display:grid; place-items:center; color:var(--ink-2); flex:0 0 auto}
+.trust-item span{font-size:12.5px; font-weight:600; line-height:1.35}
+
+@media (max-width:1024px){
+  .cat-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hero-slide{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .hero{min-height:0}
+  .trust{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .cat-tiles{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  .cat-ico{width:44px; height:44px}
+  .hero-txt{padding:24px 20px 46px}
+  .hero-dots{inset-inline-start:20px; inset-block-end:12px}
+  .promo-pair{grid-template-columns:1fr}
+  .trust{grid-template-columns:1fr}
+  .deals-strip{padding:10px 12px}
+}
