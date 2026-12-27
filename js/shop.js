@@ -96,7 +96,8 @@
     if (chips) chips.innerHTML = chipsHtml();
     if (!grid) return;
     if (!list.length) {
-      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-ico">' + S.ic('search', 26) + '</div>' +
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+        '<img class="empty-art" src="img/empty-search.jpg" alt="" width="560" height="560">' +
         '<h3>' + t('no_results') + '</h3><p>' + t('no_results_sub') + '</p>' +
         '<button class="btn btn-primary" id="clearAll2">' + t('clear_all') + '</button></div>';
       var c2 = document.getElementById('clearAll2');

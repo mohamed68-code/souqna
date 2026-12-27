@@ -1,6 +1,6 @@
-# LAKTA / لقطة
+# SOUQ / سوق
 
-**Live:** https://mohamed68-code.github.io/lakta/ · **Repo:** https://github.com/mohamed68-code/lakta
+**Live:** https://mohamed68-code.github.io/souq/ · **Repo:** https://github.com/mohamed68-code/souq
 
 
 متجر تجريبي بسيط عربي وانجلش، شكله زي نون بس أبسط. فرونت إند بس: HTML و CSS و JavaScript،
@@ -43,12 +43,12 @@ Everything works offline. Data is stored in the browser (localStorage) on that m
 
 ## حساب تجريبي / Demo account
 
-- Email: `demo@lakta.com`
+- Email: `demo@souq.com`
 - Password: `123456`
 
 ## أكواد الخصم / Promo codes
 
-- `LAKTA10` — 10% off the subtotal
+- `SOUQ10` — 10% off the subtotal
 - `FREESHIP` — free shipping
 
 ## الملفات / Files

@@ -2,8 +2,8 @@
 (function () {
   var S = window.SOUQ;
   var K = {
-    cart: 'lakta.cart', wish: 'lakta.wish', session: 'lakta.session',
-    orders: 'lakta.orders', users: 'lakta.users', promo: 'lakta.promo'
+    cart: 'souq.cart', wish: 'souq.wish', session: 'souq.session',
+    orders: 'souq.orders', users: 'souq.users', promo: 'souq.promo'
   };
   S.KEYS = K;
 
@@ -14,12 +14,12 @@
 
   /* ---------- seed demo account + one past order ---------- */
   if (!jget(K.users, null)) {
-    jset(K.users, [{ name: 'Demo User', email: 'demo@lakta.com', pass: '123456' }]);
+    jset(K.users, [{ name: 'Demo User', email: 'demo@souq.com', pass: '123456' }]);
   }
   if (!jget(K.orders, null)) {
     var ago = new Date(); ago.setDate(ago.getDate() - 12);
     jset(K.orders, [{
-      id: 'SQ-2401', email: 'demo@lakta.com', date: ago.toISOString(),
+      id: 'SQ-2401', email: 'demo@souq.com', date: ago.toISOString(),
       items: [{ id: 'p16', qty: 1, price: 2899 }, { id: 'p22', qty: 2, price: 320 }],
       totals: { subtotal: 3539, discount: 0, shipping: 0, total: 3539 },
       address: { name: 'Demo User', phone: '01012345678', gov: 'Cairo', line: '12 El Nasr St, Nasr City', notes: '' },
@@ -81,7 +81,7 @@
     apply: function (code) {
       code = String(code || '').trim().toUpperCase();
       var p = null;
-      if (code === 'LAKTA10') p = { code: 'LAKTA10', pct: 10 };
+      if (code === 'SOUQ10') p = { code: 'SOUQ10', pct: 10 };
       else if (code === 'FREESHIP') p = { code: 'FREESHIP', pct: 0, freeShip: true };
       if (p) jset(K.promo, p); else S.lsSet(K.promo, '');
       fire('promochange', p); return p;

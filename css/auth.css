@@ -1,6 +1,6 @@
 /* auth.css - login and signup page only */
 .auth-wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:0; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin-block:24px; box-shadow:var(--sh-2); min-height:520px}
-.auth-side{background:linear-gradient(150deg,#161a21,#2a3240); color:#fff; padding:34px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden}
+.auth-side{background:linear-gradient(160deg,rgba(12,15,20,.93),rgba(20,26,34,.80)),url("../img/auth.jpg") center/cover no-repeat; color:#fff; padding:34px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden}
 .auth-side h2{font-size:26px; font-weight:800; line-height:1.2; letter-spacing:-.02em; margin-block:10px 10px; max-width:22ch}
 .auth-side p{color:#b9c1cf; font-size:13.5px; max-width:34ch}
 .auth-side ul{margin-block-start:22px; display:grid; gap:11px}
@@ -19,3 +19,8 @@
   .auth-side{display:none}
   .auth-form{padding:22px 18px}
 }
+
+.auth-side h2{font-size:22px; line-height:1.35; margin-block:14px 10px; font-weight:800; color:#fff}
+.auth-side p{font-size:13.5px; line-height:1.7; color:rgba(255,255,255,.76); max-width:34ch}
+.auth-side ul li{color:rgba(255,255,255,.85)}
+.auth-side .glow{display:none}

@@ -54,3 +54,14 @@
   .trust{grid-template-columns:1fr}
   .deals-strip{padding:10px 12px}
 }
+
+/* promo cards with photos */
+.promo-card{position:relative; overflow:hidden; color:#fff; border:0; min-height:104px; background:#1a1f27}
+.promo-card::before{content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(12,15,20,.86) 12%,rgba(12,15,20,.35) 78%); z-index:0}
+.promo-card > *{position:relative; z-index:1}
+.promo-card h3, .promo-card p{color:#fff}
+.promo-card p{color:rgba(255,255,255,.72)}
+.promo-card .pc-ico{background:rgba(255,255,255,.92); color:var(--ink)}
+.pc-photo1{background:url("../img/promo1.jpg") center/cover no-repeat}
+.pc-photo2{background:url("../img/promo2.jpg") center/cover no-repeat}
+[dir="rtl"] .promo-card::before{background:linear-gradient(270deg,rgba(12,15,20,.86) 12%,rgba(12,15,20,.35) 78%)}

@@ -7,8 +7,9 @@
     if (!el) return;
     el.innerHTML = (window.CATS || []).map(function (c) {
       return '<a class="cat-tile" href="shop.html?cat=' + c.id + '">' +
-        '<span class="cat-ico">' + S.ic(c.icon, 24) + '</span>' +
-        '<span>' + S.esc(S.L(c.name)) + '</span></a>';
+        '<img src="img/cat-' + c.id + '.jpg" alt="" loading="lazy" width="460" height="460">' +
+        '<span class="cat-ico">' + S.ic(c.icon, 18) + '</span>' +
+        '<span class="cat-name">' + S.esc(S.L(c.name)) + '</span></a>';
     }).join('');
   }
 
@@ -33,18 +34,23 @@
       '<button class="pnav pnav-prev" type="button" aria-label="' + t('prev') + '">' + arrow(-1) + '</button>' +
       '<button class="pnav pnav-next" type="button" aria-label="' + t('next') + '">' + arrow(1) + '</button>' +
       '<div class="swiper-pagination"></div>';
-    if (!window.Swiper || !list.length) return;
+    if (!window.Swiper || !list.length) { el.classList.add('is-ready'); return; }
+    var bp = variant === 'pcarousel-sm'
+      ? { 0: { slidesPerView: 2, spaceBetween: 10 }, 560: { slidesPerView: 3, spaceBetween: 12 }, 1000: { slidesPerView: 4, spaceBetween: 14 } }
+      : { 0: { slidesPerView: 2, spaceBetween: 10 }, 560: { slidesPerView: 3, spaceBetween: 12 }, 900: { slidesPerView: 4, spaceBetween: 14 }, 1200: { slidesPerView: 5, spaceBetween: 14 } };
     swipers[elId] = new window.Swiper(el, {
-      slidesPerView: 'auto',
-      spaceBetween: 14,
+      slidesPerView: 2,
+      spaceBetween: 10,
       speed: 620,
       grabCursor: true,
       rewind: true,
       initialSlide: at,
+      watchOverflow: true,
       autoplay: { delay: 3200, disableOnInteraction: false, pauseOnMouseEnter: true },
       pagination: { el: el.querySelector('.swiper-pagination'), clickable: true },
       navigation: { prevEl: el.querySelector('.pnav-prev'), nextEl: el.querySelector('.pnav-next') },
-      breakpoints: { 0: { spaceBetween: 10 }, 760: { spaceBetween: 14 } }
+      breakpoints: bp,
+      on: { init: function () { el.classList.add('is-ready'); } }
     });
   }
 
@@ -52,14 +58,14 @@
     catTiles();
     var all = window.PRODUCTS || [];
     var deals = all.filter(function (p) { return p.old; })
-      .sort(function (a, b) { return ui.offPct(b) - ui.offPct(a); }).slice(0, 5);
+      .sort(function (a, b) { return ui.offPct(b) - ui.offPct(a); }).slice(0, 9);
     renderRow('dealsGrid', deals);
     var best = all.filter(function (p) { return p.badge === 'bestseller' || p.rating >= 4.6; })
       .sort(function (a, b) { return b.reviews - a.reviews; }).slice(0, 10);
     renderRow('bestGrid', best);
     var fresh = all.filter(function (p) { return p.badge === 'new' || p.badge === 'express'; });
     if (fresh.length < 4) fresh = fresh.concat(all.slice(10, 14));
-    renderRow('newGrid', fresh.slice(0, 5), 'pcarousel-sm');
+    renderRow('newGrid', fresh.slice(0, 8), 'pcarousel-sm');
   }
 
   /* hero slider */

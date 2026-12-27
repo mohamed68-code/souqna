@@ -44,3 +44,16 @@ hero1  https://www.pexels.com/photo/5926458/
 hero2  https://www.pexels.com/photo/4440800/
 hero3  https://www.pexels.com/photo/10689371/
 about  https://www.pexels.com/photo/19542145/
+cat-electronics  https://www.pexels.com/photo/5827831/
+cat-mobiles  https://www.pexels.com/photo/18386858/
+cat-home  https://www.pexels.com/photo/7045356/
+cat-beauty  https://www.pexels.com/photo/7670676/
+cat-fashion  https://www.pexels.com/photo/5531551/
+cat-grocery  https://www.pexels.com/photo/8805170/
+cat-sports  https://www.pexels.com/photo/7743320/
+promo1  https://www.pexels.com/photo/6169055/
+promo2  https://www.pexels.com/photo/5239804/
+auth  https://www.pexels.com/photo/7319110/
+empty-cart  https://www.pexels.com/photo/25547274/
+empty-search  https://www.pexels.com/photo/35269761/
+cmp  https://www.pexels.com/photo/34190305/

@@ -105,7 +105,7 @@
 
   document.addEventListener('click', function (e) {
     if (!e.target.closest('#cmpBtn')) return;
-    var KEY = 'lakta.compare';
+    var KEY = 'souq.compare';
     var list = [];
     try { list = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (err) { list = []; }
     if (list.indexOf(p.id) < 0 && list.length < 4) list.push(p.id);

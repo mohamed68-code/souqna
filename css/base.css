@@ -1,5 +1,5 @@
 /* ============================================================
-   LAKTA - base.css : tokens, reset, header, footer, shared UI
+   SOUQ - base.css : tokens, reset, header, footer, shared UI
    Loaded by every page.
    ============================================================ */
 :root{
@@ -189,7 +189,7 @@ html[dir="rtl"] .qty{flex-direction:row-reverse}
 
 /* footer */
 .ftr{background:var(--ink); color:#c8ced8; margin-block-start:40px; padding-block:34px 0}
-.ftr-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:26px}
+.ftr-grid{display:grid; grid-template-columns:1.7fr 1fr 1fr; gap:26px}
 .ftr h4{color:#fff; font-size:14px; font-weight:700; margin-block-end:10px}
 .ftr li{margin-block-end:7px}
 .ftr a{font-size:13px; color:#c8ced8}
@@ -239,7 +239,7 @@ html[dir="rtl"] .qty{flex-direction:row-reverse}
 .pcarousel{display:block; position:relative; overflow:hidden}
 .pcarousel .swiper-wrapper{align-items:stretch}
 .pcarousel .swiper-slide{width:auto; height:auto; display:flex}
-.pcarousel .swiper-slide .pcard{width:214px; height:100%}
+.pcarousel .swiper-slide .pcard{width:100%; height:100%}
 .pcarousel .pnav{position:absolute; inset-block-start:calc(50% - 44px); z-index:6; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.97); border:1px solid var(--line); box-shadow:0 6px 18px rgba(16,24,40,.14); display:grid; place-items:center; color:var(--ink); transition:transform .2s, opacity .2s}
 .pcarousel .pnav-prev{inset-inline-start:6px}
 .pcarousel .pnav-next{inset-inline-end:6px}
@@ -250,7 +250,6 @@ html[dir="rtl"] .qty{flex-direction:row-reverse}
 .pcarousel .swiper-pagination-bullet{width:7px; height:7px; background:#c8cedb; opacity:1; margin:0 !important; border-radius:99px; transition:width .2s, background .2s}
 .pcarousel .swiper-pagination-bullet-active{background:var(--ink); width:20px}
 @media(max-width:760px){
-  .pcarousel .swiper-slide .pcard{width:166px}
   .pcarousel .pnav{display:none}
 }
 
@@ -274,6 +273,28 @@ html[dir="rtl"] .qty{flex-direction:row-reverse}
 .btn-line{background:#fff; border:1px solid var(--line); color:var(--ink); padding-inline:14px}
 .btn-line:hover{border-color:#c9cfdb}
 /* compact carousel variant */
-.pcarousel-sm .swiper-slide .pcard{width:178px}
+.pcarousel-sm .swiper-slide .pcard{width:100%}
 @media(max-width:860px){.about-sec{grid-template-columns:1fr; padding:16px}}
-@media(max-width:760px){.pcarousel-sm .swiper-slide .pcard{width:150px}}
+
+
+/* carousel: no flash of unpositioned slides */
+.pcarousel .swiper-wrapper{opacity:0}
+.pcarousel.is-ready .swiper-wrapper{opacity:1; transition:opacity .18s ease}
+
+/* carousel drag: stop the browser hijacking drags on links and images */
+.pcarousel a, .pcarousel img{-webkit-user-drag:none; user-select:none}
+.pcarousel .swiper-slide{user-select:none; -webkit-user-select:none}
+.pcarousel .swiper-slide a{-webkit-user-drag:none}
+
+/* photo category tiles */
+.cat-tile{position:relative; overflow:hidden; border-radius:12px; min-height:118px; display:flex; flex-direction:column; justify-content:flex-end; padding:12px; border:1px solid var(--line); background:#111}
+.cat-tile img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; transition:transform .35s ease}
+.cat-tile:hover img{transform:scale(1.05)}
+.cat-tile::after{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(10,12,16,0) 35%,rgba(10,12,16,.78) 100%)}
+.cat-tile .cat-ico{position:relative; z-index:2; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; background:rgba(255,255,255,.92); color:var(--ink); margin-block-end:auto}
+.cat-tile .cat-name{position:relative; z-index:2; color:#fff; font-weight:700; font-size:13px; line-height:1.3; text-shadow:0 1px 2px rgba(0,0,0,.4)}
+/* empty states */
+.empty-art{width:150px; height:150px; object-fit:cover; border-radius:14px; margin:0 auto 14px; display:block; opacity:.95}
+/* compare header photo */
+.cmp-head{position:relative}
+.cmp-hero{width:100%; height:132px; object-fit:cover; border-radius:14px; margin-block-end:14px; display:block}

@@ -71,7 +71,7 @@
     var tot = S.totals(speed);
     var order = {
       id: S.orders.nextId(),
-      email: s ? s.email : 'guest@lakta.local',
+      email: s ? s.email : 'guest@souq.local',
       date: new Date().toISOString(),
       items: S.cart.items.map(function (it) {
         var p = S.productById(it.id);

@@ -9,7 +9,8 @@
     if (!main) return;
 
     if (!lines.length) {
-      main.innerHTML = '<div class="empty"><div class="empty-ico">' + S.ic('cart', 28) + '</div>' +
+      main.innerHTML = '<div class="empty">' +
+        '<img class="empty-art" src="img/empty-cart.jpg" alt="" width="560" height="560">' +
         '<h3>' + t('cart_empty') + '</h3><p>' + t('cart_empty_sub') + '</p>' +
         '<a class="btn btn-primary" href="shop.html">' + t('continue_shopping') + '</a></div>';
       if (side) side.hidden = true;

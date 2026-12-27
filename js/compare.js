@@ -1,7 +1,7 @@
 /* compare.js - pick products, line their specs up in one table */
 (function () {
   var S = window.SOUQ, t = S.t;
-  var KEY = 'lakta.compare', MAX = 4;
+  var KEY = 'souq.compare', MAX = 4;
 
   function ids() {
     try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; }

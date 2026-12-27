@@ -5,16 +5,20 @@ window.SOUQ = SOUQ;
 (function () {
   var DICT = {
 "brand": {
-"en": "LAKTA",
-"ar": "لقطة"
+"en": "SOUQ",
+"ar": "سوق"
 },
 "brand_tag": {
-"en": "Cairo · tech, home and everyday things",
-"ar": "القاهرة · تكنولوجيا وبيت وحاجات كل يوم"
+"en": "Tech, home and everyday things",
+"ar": "تكنولوجيا وبيت وحاجات كل يوم"
 },
 "prev": {
 "en": "Previous",
 "ar": "السابق"
+},
+"auth_side_title": {
+"en": "One store, two languages",
+"ar": "متجر واحد بلغتين"
 },
 "next": {
 "en": "Next",
@@ -205,8 +209,8 @@ window.SOUQ = SOUQ;
 "ar": "لحد 60% خصم على منتجات مختارة"
 },
 "hero1_sub": {
-"en": "Headphones, TVs, kitchen gear and phones. All of it is in our storeroom in Cairo, not drop-shipped.",
-"ar": "سماعات وتلفزيونات وأدوات مطبخ وموبايلات. كلها في مخزننا في القاهرة، مش شحن من برة."
+"en": "Headphones, TVs, kitchen gear and phones, all in stock.",
+"ar": "سماعات وتلفزيونات وأدوات مطبخ وموبايلات، كلها متوفرة."
 },
 "hero1_cta": {
 "en": "See the sale",
@@ -217,8 +221,8 @@ window.SOUQ = SOUQ;
 "ar": "توصيل مجاني فوق 500 ج.م"
 },
 "hero2_sub": {
-"en": "Orders placed before 3pm leave the storeroom the same day.",
-"ar": "الطلبات قبل 3 العصر بتخرج من المخزن نفس اليوم."
+"en": "Orders placed before 3pm go out the same day.",
+"ar": "الطلبات قبل 3 العصر بتخرج نفس اليوم."
 },
 "hero2_cta": {
 "en": "Browse the shop",
@@ -289,8 +293,8 @@ window.SOUQ = SOUQ;
 "ar": "دفع آمن"
 },
 "trust4": {
-"en": "Support 10am - 9pm",
-"ar": "دعم من 10ص لـ 9م"
+"en": "Pay on delivery",
+"ar": "الدفع عند الاستلام"
 },
 "add_to_cart": {
 "en": "Add to cart",
@@ -541,8 +545,8 @@ window.SOUQ = SOUQ;
 "ar": "الكود ده مش صحيح"
 },
 "promo_hint": {
-"en": "Try LAKTA10 or FREESHIP",
-"ar": "جرب LAKTA10 أو FREESHIP"
+"en": "Try SOUQ10 or FREESHIP",
+"ar": "جرب SOUQ10 أو FREESHIP"
 },
 "checkout": {
 "en": "Checkout",
@@ -837,12 +841,12 @@ window.SOUQ = SOUQ;
 "ar": "سجل دخولك تفتح حسابك"
 },
 "footer_about": {
-"en": "About Lakta",
-"ar": "عن لقطة"
+"en": "About Souq",
+"ar": "عن سوق"
 },
 "footer_about_txt": {
-"en": "Lakta started in 2019 as a phone-accessory counter in Nasr City. It now sells electronics, kitchen things and everyday items from one storeroom on Mostafa El-Nahas Street. No other branches.",
-"ar": "لقطة بدأ سنة 2019 بكونتر صغير لإكسسوارات الموبايل في مدينة نصر. دلوقتي بيبيع إلكترونيات وأدوات مطبخ وحاجات كل يوم من مخزن واحد في شارع مصطفى النحاس. مفيش فروع تانية."
+"en": "Souq is a bilingual storefront built with plain HTML, CSS and JavaScript. Arabic is the default; the button in the top bar switches the whole page to English.",
+"ar": "سوق متجر إلكتروني بواجهة عربية وإنجليزية، مبني بـ HTML وCSS وJavaScript. العربي هو الأساس، والزرار اللي فوق بيحوّل الصفحة كلها للإنجليزي."
 },
 "footer_shop": {
 "en": "Shop",
@@ -877,8 +881,8 @@ window.SOUQ = SOUQ;
 "ar": "الخصوصية"
 },
 "footer_rights": {
-"en": "© 2026 Lakta. All rights reserved.",
-"ar": "© 2026 لقطة. كل الحقوق محفوظة."
+"en": "© 2026 Souq. All rights reserved.",
+"ar": "© 2026 سوق. كل الحقوق محفوظة."
 },
 "payment_methods": {
 "en": "We accept",
@@ -913,7 +917,7 @@ window.SOUQ = SOUQ;
 "ar": "اتشال من المفضلة"
 }
 };
-  var KEY = 'lakta.lang';
+  var KEY = 'souq.lang';
 
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
