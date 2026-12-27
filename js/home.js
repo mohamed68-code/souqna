@@ -74,9 +74,15 @@
     var best = all.filter(function (p) { return p.badge === 'bestseller' || p.rating >= 4.6; })
       .sort(function (a, b) { return b.reviews - a.reviews; }).slice(0, 10);
     renderRow('bestGrid', best);
+    /* the row needs enough slides for several pages: with only 5 the loop has two
+       positions and the wrapper barely moves, which looks like a dead carousel */
     var fresh = all.filter(function (p) { return p.badge === 'new' || p.badge === 'express'; });
-    if (fresh.length < 4) fresh = fresh.concat(all.slice(10, 14));
-    renderRow('newGrid', fresh.slice(0, 8), 'pcarousel-sm');
+    var picked = {};
+    fresh.forEach(function (p) { picked[p.id] = 1; });
+    for (var i = 0; i < all.length && fresh.length < 12; i++) {
+      if (!picked[all[i].id]) { fresh.push(all[i]); picked[all[i].id] = 1; }
+    }
+    renderRow('newGrid', fresh.slice(0, 12), 'pcarousel-sm');
   }
 
   /* hero slider */
