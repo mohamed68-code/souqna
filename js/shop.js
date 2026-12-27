@@ -67,7 +67,7 @@
       out.push('<span class="chip">' + t('price') + ': ' + (state.min || 0) + ' - ' + (state.max === null ? '∞' : state.max) +
         '<button data-chip="price" aria-label="x">' + S.ic('x', 12) + '</button></span>');
     }
-    if (state.rating) out.push('<span class="chip">' + state.rating + '+ ★<button data-chip="rating" aria-label="x">' + S.ic('x', 12) + '</button></span>');
+    if (state.rating) out.push('<span class="chip">' + state.rating + '+ ' + (S.i18n.lang === 'ar' ? 'نجوم' : 'stars') + '<button data-chip="rating" aria-label="x">' + S.ic('x', 12) + '</button></span>');
     if (state.disc) out.push('<span class="chip">' + t('only_discounts') + '<button data-chip="disc" aria-label="x">' + S.ic('x', 12) + '</button></span>');
     if (q) out.push('<span class="chip">"' + S.esc(q) + '"<button data-chip="q" aria-label="x">' + S.ic('x', 12) + '</button></span>');
     return out.length ? '<div class="chips">' + out.join('') + '</div>' : '';

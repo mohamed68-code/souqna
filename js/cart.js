@@ -21,7 +21,7 @@
       '<h1>' + t('cart_title') + '</h1><span class="pill">' + S.cart.count() + ' ' + t('items') + '</span></div>' +
       lines.map(function (l) {
         return '<div class="cline">' +
-          '<a class="cline-img" href="product.html?id=' + l.p.id + '"><img src="img/' + l.p.id + '.svg" alt=""></a>' +
+          '<a class="cline-img" href="product.html?id=' + l.p.id + '"><img src="img/' + l.p.id + '.jpg" alt=""></a>' +
           '<div><a class="cline-t" href="product.html?id=' + l.p.id + '">' + S.esc(S.L(l.p)) + '</a>' +
             '<div class="cline-meta">' + S.esc(l.p.brand) + (l.size ? ' · ' + t('size') + ' ' + S.esc(l.size) : '') + '</div>' +
             '<div class="cline-actions"><div class="qty">' +

@@ -1,5 +1,5 @@
 /* ============================================================
-   SOUQNA - base.css : tokens, reset, header, footer, shared UI
+   LAKTA - base.css : tokens, reset, header, footer, shared UI
    Loaded by every page.
    ============================================================ */
 :root{
@@ -234,3 +234,46 @@ html[dir="rtl"] .qty{flex-direction:row-reverse}
   .ftr-grid{grid-template-columns:1fr; gap:18px}
   .ftr-bottom{flex-direction:column}
 }
+
+/* product carousels (Swiper) */
+.pcarousel{display:block; position:relative; overflow:hidden}
+.pcarousel .swiper-wrapper{align-items:stretch}
+.pcarousel .swiper-slide{width:auto; height:auto; display:flex}
+.pcarousel .swiper-slide .pcard{width:214px; height:100%}
+.pcarousel .pnav{position:absolute; inset-block-start:calc(50% - 44px); z-index:6; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.97); border:1px solid var(--line); box-shadow:0 6px 18px rgba(16,24,40,.14); display:grid; place-items:center; color:var(--ink); transition:transform .2s, opacity .2s}
+.pcarousel .pnav-prev{inset-inline-start:6px}
+.pcarousel .pnav-next{inset-inline-end:6px}
+.pcarousel .pnav:hover{transform:scale(1.07)}
+.pcarousel .pnav.swiper-button-disabled{opacity:0; pointer-events:none}
+[dir="rtl"] .pcarousel .pnav svg{transform:scaleX(-1)}
+.pcarousel .swiper-pagination{position:static; margin-block-start:12px; display:flex; gap:6px; justify-content:center; align-items:center}
+.pcarousel .swiper-pagination-bullet{width:7px; height:7px; background:#c8cedb; opacity:1; margin:0 !important; border-radius:99px; transition:width .2s, background .2s}
+.pcarousel .swiper-pagination-bullet-active{background:var(--ink); width:20px}
+@media(max-width:760px){
+  .pcarousel .swiper-slide .pcard{width:166px}
+  .pcarousel .pnav{display:none}
+}
+
+/* about section */
+.about-sec{display:grid; grid-template-columns:1fr 1.15fr; gap:26px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px}
+.about-photo img{width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:12px; display:block}
+.about-txt h2{font-size:20px; font-weight:800; margin-block-end:8px}
+.about-txt p{font-size:14px; line-height:1.7; color:var(--ink-2); max-width:52ch}
+.about-facts{display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin-block:16px 14px}
+.about-facts > div:last-child{grid-column:1/-1}
+.about-facts dt{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700}
+.about-facts dd{font-size:13.5px; margin-block-start:2px}
+.about-cmp{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:#1a5fd0}
+/* footer facts */
+.ftr-facts{list-style:none; margin-block:10px 12px; display:grid; gap:6px}
+.ftr-facts li{display:flex; gap:8px; font-size:12.5px; line-height:1.5}
+.ftr-facts b{color:var(--muted); font-weight:700; min-width:74px}
+/* checkout note */
+.pay-note{font-size:12px; color:var(--muted); margin-block:12px 10px; line-height:1.5}
+/* compare button on product page */
+.btn-line{background:#fff; border:1px solid var(--line); color:var(--ink); padding-inline:14px}
+.btn-line:hover{border-color:#c9cfdb}
+/* compact carousel variant */
+.pcarousel-sm .swiper-slide .pcard{width:178px}
+@media(max-width:860px){.about-sec{grid-template-columns:1fr; padding:16px}}
+@media(max-width:760px){.pcarousel-sm .swiper-slide .pcard{width:150px}}

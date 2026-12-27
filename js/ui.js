@@ -27,7 +27,7 @@
     var href = 'product.html?id=' + p.id;
     return '<article class="pcard" data-id="' + p.id + '">' +
       '<a class="pcard-media" href="' + href + '" aria-label="' + esc(S.L(p)) + '">' +
-        '<img src="img/' + p.id + '.svg" alt="' + esc(S.L(p)) + '" loading="lazy" width="400" height="400">' +
+        '<img src="img/' + p.id + '.jpg" alt="' + esc(S.L(p)) + '" loading="lazy" width="400" height="400">' +
         (flags ? '<span class="pcard-flags">' + flags + '</span>' : '') +
       '</a>' +
       '<button class="pcard-wish' + (saved ? ' is-on' : '') + '" data-wish="' + p.id + '" aria-label="' + t('wishlist') + '" aria-pressed="' + saved + '">' + ic('heart', 17) + '</button>' +

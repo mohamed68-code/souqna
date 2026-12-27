@@ -31,7 +31,7 @@
     var items = order.items.map(function (it) {
       var p = S.productById(it.id);
       if (!p) return '';
-      return '<div class="co-item"><img src="img/' + p.id + '.svg" alt="">' +
+      return '<div class="co-item"><img src="img/' + p.id + '.jpg" alt="">' +
         '<span class="n">' + S.esc(S.L(p)) + (it.size ? ' · ' + it.size : '') + ' × ' + it.qty + '</span>' +
         '<span class="p num">' + S.money(it.price * it.qty) + '</span></div>';
     }).join('');

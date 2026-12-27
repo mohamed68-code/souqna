@@ -5,16 +5,136 @@ window.SOUQ = SOUQ;
 (function () {
   var DICT = {
 "brand": {
-"en": "SOUQNA",
-"ar": "سوقنا"
+"en": "LAKTA",
+"ar": "لقطة"
 },
 "brand_tag": {
-"en": "Everything you need, delivered",
-"ar": "كل اللي محتاجه، يوصلك"
+"en": "Cairo · tech, home and everyday things",
+"ar": "القاهرة · تكنولوجيا وبيت وحاجات كل يوم"
 },
-"demo_note": {
-"en": "Demo storefront - sample data, no real orders.",
-"ar": "متجر تجريبي - بيانات وهمية، مفيش طلبات حقيقية."
+"prev": {
+"en": "Previous",
+"ar": "السابق"
+},
+"next": {
+"en": "Next",
+"ar": "التالي"
+},
+"compare": {
+"en": "Compare",
+"ar": "مقارنة"
+},
+"compare_link": {
+"en": "Compare",
+"ar": "مقارنة"
+},
+"checkout_note": {
+"en": "Your card is not charged. This shop does not process payments.",
+"ar": "الكارت مش هيتخصم. المحل مش بيعالج مدفوعات."
+},
+"about_email_label": {
+"en": "Email",
+"ar": "الإيميل"
+},
+"about_phone": {
+"en": "0100 0000 0000",
+"ar": "0100 0000 0000"
+},
+"about_phone_label": {
+"en": "Phone",
+"ar": "التليفون"
+},
+"about_hours": {
+"en": "Sat to Thu, 10am to 9pm. Closed Friday.",
+"ar": "السبت للخميس، من 10 الصبح لـ 9 بالليل. الجمعة مقفول."
+},
+"about_hours_label": {
+"en": "Hours",
+"ar": "المواعيد"
+},
+"about_addr": {
+"en": "12 Mostafa El-Nahas St, Nasr City, Cairo",
+"ar": "12 شارع مصطفى النحاس، مدينة نصر، القاهرة"
+},
+"about_addr_label": {
+"en": "Storeroom",
+"ar": "المخزن"
+},
+"about_team": {
+"en": "Nouredin Negm, Mohamed Reda, Mohamed Esam",
+"ar": "نور الدين نجم، محمد رضا، محمد عصام"
+},
+"about_team_label": {
+"en": "Built by",
+"ar": "الموقع من عمل"
+},
+"stars_word": {
+"en": "stars",
+"ar": "نجوم"
+},
+"no": {
+"en": "Out of stock",
+"ar": "غير متوفر"
+},
+"yes": {
+"en": "In stock",
+"ar": "متوفر"
+},
+"row_size": {
+"en": "Sizes",
+"ar": "المقاسات"
+},
+"row_stock": {
+"en": "Availability",
+"ar": "التوفر"
+},
+"row_rating": {
+"en": "Rating",
+"ar": "التقييم"
+},
+"row_cat": {
+"en": "Category",
+"ar": "القسم"
+},
+"row_brand": {
+"en": "Brand",
+"ar": "الماركة"
+},
+"row_price": {
+"en": "Price",
+"ar": "السعر"
+},
+"compare_attr": {
+"en": "Spec",
+"ar": "المواصفة"
+},
+"compare_clear": {
+"en": "Clear all",
+"ar": "امسح الكل"
+},
+"compare_max": {
+"en": "Four at a time is the limit. Remove one to add another.",
+"ar": "الحد 4 في المرة. شيل واحد عشان تضيف غيره."
+},
+"compare_empty_sub": {
+"en": "Tick two or more products below and they show up here.",
+"ar": "علّم على منتجين أو أكتر من تحت وهظهروا هنا."
+},
+"compare_empty": {
+"en": "Nothing to compare yet",
+"ar": "مفيش حاجة للمقارنة"
+},
+"compare_pick": {
+"en": "Pick products",
+"ar": "اختار منتجات"
+},
+"compare_intro": {
+"en": "Pick up to four items and see the specs side by side.",
+"ar": "اختار لحد 4 منتجات وشوف المواصفات جنب بعض."
+},
+"compare_title": {
+"en": "Compare products",
+"ar": "قارن المنتجات"
 },
 "deliver_to": {
 "en": "Deliver to",
@@ -29,8 +149,8 @@ window.SOUQ = SOUQ;
 "ar": "English"
 },
 "search_ph": {
-"en": "Search for products, brands and more",
-"ar": "ابحث عن منتج أو ماركة أو أكتر"
+"en": "Search products",
+"ar": "ابحث عن منتج"
 },
 "search_btn": {
 "en": "Search",
@@ -81,44 +201,44 @@ window.SOUQ = SOUQ;
 "ar": "القائمة"
 },
 "hero1_title": {
-"en": "Big sale up to 60% off",
-"ar": "تخفيضات لحد 60%"
+"en": "Up to 60% off selected items",
+"ar": "لحد 60% خصم على منتجات مختارة"
 },
 "hero1_sub": {
-"en": "Thousands of products across electronics, home, beauty and more.",
-"ar": "آلاف المنتجات في الإلكترونيات والمنزل والجمال وأكتر."
+"en": "Headphones, TVs, kitchen gear and phones. All of it is in our storeroom in Cairo, not drop-shipped.",
+"ar": "سماعات وتلفزيونات وأدوات مطبخ وموبايلات. كلها في مخزننا في القاهرة، مش شحن من برة."
 },
 "hero1_cta": {
-"en": "Shop the sale",
-"ar": "تسوق التخفيضات"
+"en": "See the sale",
+"ar": "شوف العروض"
 },
 "hero2_title": {
 "en": "Free delivery over EGP 500",
 "ar": "توصيل مجاني فوق 500 ج.م"
 },
 "hero2_sub": {
-"en": "Order today and get it at your door in 2-4 days.",
-"ar": "اطلب النهاردة ويوصلك لحد باب البيت في 2-4 أيام."
+"en": "Orders placed before 3pm leave the storeroom the same day.",
+"ar": "الطلبات قبل 3 العصر بتخرج من المخزن نفس اليوم."
 },
 "hero2_cta": {
-"en": "Start shopping",
-"ar": "ابدأ التسوق"
+"en": "Browse the shop",
+"ar": "اتفرج على المتجر"
 },
 "hero3_title": {
-"en": "New season, new arrivals",
-"ar": "موسم جديد ووصل حديثاً"
+"en": "New in this week",
+"ar": "الجديد الأسبوع ده"
 },
 "hero3_sub": {
-"en": "Fresh fashion and home picks added every week.",
-"ar": "أزياء ومستلزمات منزل جديدة كل أسبوع."
+"en": "Twelve new items in fashion and home, added Sunday.",
+"ar": "12 منتج جديد في الأزياء والبيت، نزلوا يوم الحد."
 },
 "hero3_cta": {
 "en": "See what's new",
 "ar": "شوف الجديد"
 },
 "shop_by_cat": {
-"en": "Shop by category",
-"ar": "تسوق حسب القسم"
+"en": "Browse by category",
+"ar": "اتفرج حسب القسم"
 },
 "todays_deals": {
 "en": "Today's deals",
@@ -161,20 +281,20 @@ window.SOUQ = SOUQ;
 "ar": "توصيل مجاني فوق 500 ج.م"
 },
 "trust2": {
-"en": "14-day easy returns",
-"ar": "استرجاع سهل خلال 14 يوم"
+"en": "14-day returns",
+"ar": "استرجاع خلال 14 يوم"
 },
 "trust3": {
 "en": "Secure checkout",
 "ar": "دفع آمن"
 },
 "trust4": {
-"en": "Support 9am - 9pm",
-"ar": "دعم من 9ص لـ 9م"
+"en": "Support 10am - 9pm",
+"ar": "دعم من 10ص لـ 9م"
 },
 "add_to_cart": {
 "en": "Add to cart",
-"ar": "أضف إلى السلة"
+"ar": "ضيف للسلة"
 },
 "buy_now": {
 "en": "Buy now",
@@ -349,8 +469,8 @@ window.SOUQ = SOUQ;
 "ar": "الوصف"
 },
 "related": {
-"en": "You may also like",
-"ar": "ممكن يعجبك كمان"
+"en": "Related items",
+"ar": "منتجات قريبة"
 },
 "seller": {
 "en": "Sold by",
@@ -421,8 +541,8 @@ window.SOUQ = SOUQ;
 "ar": "الكود ده مش صحيح"
 },
 "promo_hint": {
-"en": "Try SOUQ10 or FREESHIP",
-"ar": "جرب SOUQ10 أو FREESHIP"
+"en": "Try LAKTA10 or FREESHIP",
+"ar": "جرب LAKTA10 أو FREESHIP"
 },
 "checkout": {
 "en": "Checkout",
@@ -653,8 +773,8 @@ window.SOUQ = SOUQ;
 "ar": "الإيميل أو كلمة السر غلط"
 },
 "demo_login": {
-"en": "Demo account: demo@souqna.com / 123456",
-"ar": "حساب تجريبي: demo@souqna.com / 123456"
+"en": "Accounts are saved in this browser only.",
+"ar": "الحساب بيتحفظ في المتصفح ده بس."
 },
 "welcome_back": {
 "en": "Welcome back",
@@ -717,12 +837,12 @@ window.SOUQ = SOUQ;
 "ar": "سجل دخولك تفتح حسابك"
 },
 "footer_about": {
-"en": "About SOUQNA",
-"ar": "عن سوقنا"
+"en": "About Lakta",
+"ar": "عن لقطة"
 },
 "footer_about_txt": {
-"en": "A simple bilingual demo storefront built with plain HTML, CSS and JavaScript.",
-"ar": "متجر تجريبي بسيط عربي وانجلش، مبني بـ HTML و CSS و JavaScript بس."
+"en": "Lakta started in 2019 as a phone-accessory counter in Nasr City. It now sells electronics, kitchen things and everyday items from one storeroom on Mostafa El-Nahas Street. No other branches.",
+"ar": "لقطة بدأ سنة 2019 بكونتر صغير لإكسسوارات الموبايل في مدينة نصر. دلوقتي بيبيع إلكترونيات وأدوات مطبخ وحاجات كل يوم من مخزن واحد في شارع مصطفى النحاس. مفيش فروع تانية."
 },
 "footer_shop": {
 "en": "Shop",
@@ -757,8 +877,8 @@ window.SOUQ = SOUQ;
 "ar": "الخصوصية"
 },
 "footer_rights": {
-"en": "SOUQNA demo store. Sample content only.",
-"ar": "سوقنا - نسخة تجريبية. محتوى للعرض بس."
+"en": "© 2026 Lakta. All rights reserved.",
+"ar": "© 2026 لقطة. كل الحقوق محفوظة."
 },
 "payment_methods": {
 "en": "We accept",
@@ -793,7 +913,7 @@ window.SOUQ = SOUQ;
 "ar": "اتشال من المفضلة"
 }
 };
-  var KEY = 'souqna.lang';
+  var KEY = 'lakta.lang';
 
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }

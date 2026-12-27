@@ -9,7 +9,7 @@
     var lines = S.cart.lines(), tot = S.totals(speed);
     var box = document.getElementById('coItems');
     if (box) box.innerHTML = lines.map(function (l) {
-      return '<div class="co-item"><img src="img/' + l.p.id + '.svg" alt="">' +
+      return '<div class="co-item"><img src="img/' + l.p.id + '.jpg" alt="">' +
         '<span class="n">' + S.esc(S.L(l.p)) + ' × ' + l.qty + '</span>' +
         '<span class="p num">' + S.money(l.line) + '</span></div>';
     }).join('');
@@ -71,7 +71,7 @@
     var tot = S.totals(speed);
     var order = {
       id: S.orders.nextId(),
-      email: s ? s.email : 'guest@souqna.local',
+      email: s ? s.email : 'guest@lakta.local',
       date: new Date().toISOString(),
       items: S.cart.items.map(function (it) {
         var p = S.productById(it.id);

@@ -12,10 +12,40 @@
     }).join('');
   }
 
-  function renderRow(elId, list) {
+  var swipers = {};
+
+  function arrow(dir) {
+    var d = dir < 0 ? 'M14.5 6l-6 6 6 6' : 'M9.5 6l6 6-6 6';
+    return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+
+  /* one auto-playing, draggable carousel per row */
+  function renderRow(elId, list, variant) {
     var el = document.getElementById(elId);
     if (!el) return;
-    el.innerHTML = list.map(ui.card).join('');
+    var at = 0;
+    if (swipers[elId]) { at = swipers[elId].realIndex || 0; swipers[elId].destroy(true, true); delete swipers[elId]; }
+    el.className = 'swiper pcarousel' + (variant ? ' ' + variant : '');
+    el.innerHTML =
+      '<div class="swiper-wrapper">' + list.map(function (p) {
+        return '<div class="swiper-slide">' + ui.card(p) + '</div>';
+      }).join('') + '</div>' +
+      '<button class="pnav pnav-prev" type="button" aria-label="' + t('prev') + '">' + arrow(-1) + '</button>' +
+      '<button class="pnav pnav-next" type="button" aria-label="' + t('next') + '">' + arrow(1) + '</button>' +
+      '<div class="swiper-pagination"></div>';
+    if (!window.Swiper || !list.length) return;
+    swipers[elId] = new window.Swiper(el, {
+      slidesPerView: 'auto',
+      spaceBetween: 14,
+      speed: 620,
+      grabCursor: true,
+      rewind: true,
+      initialSlide: at,
+      autoplay: { delay: 3200, disableOnInteraction: false, pauseOnMouseEnter: true },
+      pagination: { el: el.querySelector('.swiper-pagination'), clickable: true },
+      navigation: { prevEl: el.querySelector('.pnav-prev'), nextEl: el.querySelector('.pnav-next') },
+      breakpoints: { 0: { spaceBetween: 10 }, 760: { spaceBetween: 14 } }
+    });
   }
 
   function render() {
@@ -29,7 +59,7 @@
     renderRow('bestGrid', best);
     var fresh = all.filter(function (p) { return p.badge === 'new' || p.badge === 'express'; });
     if (fresh.length < 4) fresh = fresh.concat(all.slice(10, 14));
-    renderRow('newGrid', fresh.slice(0, 5));
+    renderRow('newGrid', fresh.slice(0, 5), 'pcarousel-sm');
   }
 
   /* hero slider */

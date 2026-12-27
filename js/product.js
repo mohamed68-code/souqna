@@ -20,12 +20,12 @@
       '<span>' + S.esc(S.L(p)) + '</span>';
 
     var g = document.getElementById('galMain');
-    if (g) g.innerHTML = '<img src="img/' + p.id + '.svg" alt="' + S.esc(S.L(p)) + '" width="400" height="400">';
+    if (g) g.innerHTML = '<img src="img/' + p.id + '.jpg" alt="' + S.esc(S.L(p)) + '" width="400" height="400">';
     var th = document.getElementById('galThumbs');
     if (th) {
       th.innerHTML = imgs.map(function (n, i) {
         return '<button data-img="' + n + '" class="' + (i === 0 ? 'is-on' : '') + '" aria-label="' + (i + 1) + '">' +
-          '<img src="img/' + n + '.svg" alt=""></button>';
+          '<img src="img/' + n + '.jpg" alt=""></button>';
       }).join('');
     }
 
@@ -52,6 +52,7 @@
       '<div class="buy-row">' +
         '<button class="btn btn-primary" id="addBtn">' + S.ic('cart', 18) + ' ' + t('add_to_cart') + '</button>' +
         '<button class="btn btn-dark" id="buyBtn">' + t('buy_now') + '</button>' +
+        '<button class="btn btn-line" id="cmpBtn" type="button">' + t('compare') + '</button>' +
       '</div>' +
       '<div class="pdp-perks">' +
         '<div class="perk"><span class="p-ico">' + S.ic('truck', 18) + '</span><div><b>' + t('delivery_info') + '</b><span>' + t('delivery_body') + '</span></div></div>' +
@@ -85,7 +86,7 @@
     }
     var im = e.target.closest('[data-img]');
     if (im) {
-      document.getElementById('galMain').innerHTML = '<img src="img/' + im.getAttribute('data-img') + '.svg" alt="' + S.esc(S.L(p)) + '">';
+      document.getElementById('galMain').innerHTML = '<img src="img/' + im.getAttribute('data-img') + '.jpg" alt="' + S.esc(S.L(p)) + '">';
       document.querySelectorAll('[data-img]').forEach(function (b) { b.classList.toggle('is-on', b === im); });
       return;
     }
@@ -100,6 +101,16 @@
       document.getElementById('tabSpecs').hidden = k !== 'specs';
       document.getElementById('tabDesc').hidden = k !== 'desc';
     }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#cmpBtn')) return;
+    var KEY = 'lakta.compare';
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (err) { list = []; }
+    if (list.indexOf(p.id) < 0 && list.length < 4) list.push(p.id);
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (err) {}
+    location.href = 'compare.html';
   });
 
   document.addEventListener('langchange', render);
