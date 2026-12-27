@@ -56,4 +56,4 @@ promo2  https://www.pexels.com/photo/5239804/
 auth  https://www.pexels.com/photo/7319110/
 empty-cart  https://www.pexels.com/photo/25547274/
 empty-search  https://www.pexels.com/photo/35269761/
-cmp  https://www.pexels.com/photo/34190305/
+cmp  https://www.pexels.com/photo/19089182/

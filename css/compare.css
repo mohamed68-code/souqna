@@ -1,8 +1,11 @@
 /* compare.css */
-.cmp-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-block:24px 4px; flex-wrap:wrap}
+.cmp-hero{display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:0; align-items:stretch; margin-block:24px 10px; background:#f7f8fb; border:1px solid var(--line); border-radius:16px; overflow:hidden}
+.cmp-hero-img{margin:0; display:flex}
+.cmp-hero-img img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; align-self:center}
+.cmp-head{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:10px; padding:24px 26px}
 .cmp-head h1{font-size:23px; font-weight:800; letter-spacing:-.01em}
 .cmp-head p{color:var(--muted); font-size:13.5px; margin-block-start:4px; max-width:56ch}
-.cmp-clear{border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:700; color:var(--ink-2)}
+.cmp-clear{border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-block-start:2px}
 .cmp-clear:hover{border-color:#c9cfdb}
 .cmp-note{font-size:12.5px; color:var(--red); margin-block-start:8px}
 .cmp-picker{display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:10px}
@@ -37,4 +40,8 @@ table.cmp tbody tr:hover td,table.cmp tbody tr:hover th{background:#fcfcfe}
   .cmp-prod{min-width:150px}
   .cmp-prod img{width:110px}
   .cmp-head h1{font-size:20px}
+  .cmp-hero{grid-template-columns:minmax(0,1fr); margin-block:14px 8px}
+  .cmp-hero-img{order:-1}
+  .cmp-hero-img img{aspect-ratio:16/9}
+  .cmp-head{padding:16px 18px}
 }

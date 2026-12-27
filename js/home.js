@@ -43,14 +43,25 @@
       spaceBetween: 10,
       speed: 620,
       grabCursor: true,
-      rewind: true,
+      loop: true,
       initialSlide: at,
-      watchOverflow: true,
-      autoplay: { delay: 3200, disableOnInteraction: false, pauseOnMouseEnter: true },
+      observer: true,
+      observeParents: true,
+      autoplay: { delay: 3200, disableOnInteraction: false, waitForTransition: false },
       pagination: { el: el.querySelector('.swiper-pagination'), clickable: true },
       navigation: { prevEl: el.querySelector('.pnav-prev'), nextEl: el.querySelector('.pnav-next') },
       breakpoints: bp,
-      on: { init: function () { el.classList.add('is-ready'); } }
+      on: {
+        init: function () { el.classList.add('is-ready'); },
+        /* safety net: if a browser drops the wrapper's transitionend (background
+           tab, reduced motion, headless), Swiper keeps animating=true and autoplay
+           stops after one slide. Clear the stale flag once the speed has elapsed. */
+        slideChange: function () {
+          var sw = this;
+          clearTimeout(sw.__slideGuard);
+          sw.__slideGuard = setTimeout(function () { sw.animating = false; }, (sw.params.speed || 300) + 160);
+        }
+      }
     });
   }
 

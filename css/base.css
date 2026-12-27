@@ -278,8 +278,11 @@ html[dir="rtl"] .qty{flex-direction:row-reverse}
 
 
 /* carousel: no flash of unpositioned slides */
-.pcarousel .swiper-wrapper{opacity:0}
-.pcarousel.is-ready .swiper-wrapper{opacity:1; transition:opacity .18s ease}
+/* hide the un-initialised wrapper without touching its transition-property:
+   a transition on .swiper-wrapper overrides Swiper's transform transition and
+   freezes autoplay after the first slide */
+.pcarousel .swiper-wrapper{visibility:hidden}
+.pcarousel.is-ready .swiper-wrapper{visibility:visible}
 
 /* carousel drag: stop the browser hijacking drags on links and images */
 .pcarousel a, .pcarousel img{-webkit-user-drag:none; user-select:none}
@@ -297,7 +300,6 @@ html[dir="rtl"] .qty{flex-direction:row-reverse}
 .empty-art{width:150px; height:150px; object-fit:cover; border-radius:14px; margin:0 auto 14px; display:block; opacity:.95}
 /* compare header photo */
 .cmp-head{position:relative}
-.cmp-hero{width:100%; height:132px; object-fit:cover; border-radius:14px; margin-block-end:14px; display:block}
 
 @media(max-width:520px){
   .cat-tile{min-height:104px; padding:10px}
